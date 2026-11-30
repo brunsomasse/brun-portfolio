@@ -101,4 +101,12 @@ export const WORK_ITEMS = [
     tags: ["AWS EC2", "AWS RDS", "SSM", "IAM", "Nginx", "Node.js", "MySQL"],
     meta: "Cloud & Backend",
   },
+  {
+    index: "07",
+    slug: "umb-minigolf-aws-platform",
+    title: "UMB Minigolf Cloud Architecture & Automated CI/CD",
+    desc: "Provisioned a production containerized web architecture on AWS (eu-north-1) with Terraform—combining CloudFront edge caching, private-subnet ECS ARM64 services, RDS MySQL, SSM Parameter Store, and automated CodePipeline rollouts.",
+    tags: ["AWS ECS", "CloudFront", "Terraform", "CodePipeline", "AWS RDS", "SSM", "Docker"],
+    meta: "Cloud & DevOps",
+  },
 ];

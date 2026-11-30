@@ -3,6 +3,31 @@ import { useTheme, WORK_ITEMS } from "../theme";
 import { ArrowLeft, Server, ExternalLink, GitBranch } from "lucide-react";
 
 const CASE_STUDIES = {
+  "umb-minigolf-aws-platform": {
+    title: "UMB Minigolf Cloud Architecture & Automated CI/CD",
+    role: "Cloud Solutions Architect & DevOps Engineer · eu-north-1",
+    diagram: "/assets/umb-minigolf-aws-architecture.webp",
+    summary:
+      "Architected and provisioned a production multi-tier cloud platform on AWS (eu-north-1) using Terraform for the Union des Minigolfeurs du Bénin (UMB). The platform pairs a bilingual federation portal and mobile-first 18-hole live scorecard with CloudFront edge routing, private-subnet ECS ARM64 containers, RDS MySQL, SSM Parameter Store, and a zero-touch GitHub-to-CloudFront CI/CD pipeline.",
+    stack: [
+      "Amazon CloudFront",
+      "Application Load Balancer",
+      "Amazon ECS (ARM64)",
+      "Amazon RDS (MySQL)",
+      "AWS SSM Parameter Store",
+      "AWS CodePipeline & CodeBuild",
+      "Amazon ECR",
+      "Terraform",
+      "Nginx & React / Vite",
+      "Node.js (Express)",
+    ],
+    architecture:
+      "User traffic enters over HTTPS through Amazon CloudFront, which caches Vite content-hashed /assets/* bundles for 1 year (immutable) while enforcing no-cache revalidation on /index.html and SPA routes. CloudFront forwards requests to an Application Load Balancer in public subnets whose security groups block direct public ingress. The ALB routes /* to an ARM64 Nginx + React/Vite frontend task and /api/* to a Node.js/Express backend task running inside Amazon ECS private subnets, backed privately by Amazon RDS MySQL and AWS Systems Manager Parameter Store. Merges to main trigger AWS CodePipeline (umb-tf-minigolf-pipeline), building ARM64 images in AWS CodeBuild, pushing tagged images to Amazon ECR, rolling out ECS task revisions, and invalidating CloudFront (/*).",
+    links: [
+      { label: "Live Production App", url: "https://d3nn0f763bw3bu.cloudfront.net", icon: "ext" },
+      { label: "GitHub Repository", url: "https://github.com/brunsomasse-org/Minigolf-App", icon: "git" },
+    ],
+  },
   "umb-live-minigolf-leaderboard": {
     title: "UMB Live Minigolf Tournament & Leaderboard Platform",
     role: "Cloud & DevOps Engineer / Full-Stack Architect • eu-north-1",
